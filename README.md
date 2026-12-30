@@ -18,6 +18,7 @@ DeepSeek Harness 的上下文压缩后端：为 `dsh-compaction` 接缝提供**�
 - [核心机制](#核心机制)
 - [代码巡礼](#代码巡礼)
 - [能力矩阵](#能力矩阵)
+- [实测效果](#实测效果)
 - [快速开始](#快速开始)
 - [配置参考](#配置参考)
 - [工具与命令](#工具与命令)
@@ -357,6 +358,14 @@ hashMismatches=0
 
 ---
 
+## 实测效果
+
+![MemFold 在真实 DSH 会话中完成压缩](docs/images/compact-demo.png)
+
+在真实 DeepSeek Harness 会话里执行 `/compact`：一次折叠 **250 条历史记录**、约 **269,878 tokens**。压缩后的检查点内置可逆目录，原事件仍可按页逐字召回，并用 `/memfold verify` 对账。
+
+---
+
 ## 快速开始
 
 ### 1）运行测试
@@ -462,7 +471,7 @@ $ npm test
 
 此外：全部 JS 模块通过 `node --check`；所有 JSON 由 Node 解析通过；补丁生成结果校验为 5 个 preset 声明、5 个 `memfold` 行、`@deepseek-ai/dsh-compaction-basic` 引用数 0。
 
-> 真实 DSH 进程内加载需安装 bundle 后在新会话验证；工作区测试未改动当前 profile。
+> 真实 DSH 进程内已验证：安装 bundle 后在新会话执行 `/compact`，一次折叠 250 条历史记录（约 269,878 tokens），见上方「实测效果」。
 
 ---
 
