@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "MemFold lossless compression",
+    "description": "Replaces the compaction backend with a reversible page directory. Every shadowed event stays addressable and can be fetched verbatim through memfold_recall, with memfold_search and /memfold verification.",
+    "detail": "docs/DETAIL.md"
+  }
+}

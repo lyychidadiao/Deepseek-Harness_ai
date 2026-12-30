@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "MemFold 无损压缩",
+    "description": "用可逆记忆目录替换压缩后端。被折叠的历史事件仍可寻址，可用 memfold_recall 逐字取回原文，并提供 memfold_search 与 /memfold 校验命令。",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "memfold",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "test": "node packages/memfold-core/test/core.test.js && node packages/dsh-plugin-memfold/test/plugin.test.js && node packages/dsh-plugin-memfold/test/engine-smoke.test.js"
+  }
+}
