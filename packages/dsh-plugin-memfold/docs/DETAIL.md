@@ -16,7 +16,7 @@ MemFold 是 DeepSeek Harness 的压缩后端：它继承内置 `dsh-compaction-b
 - 自动压力压缩、上下文溢出恢复、输出上限截断重试、模型切换预检、`/compact` —— 行为与内置后端一致。
 - 检查点前置记忆目录；硬约束与被纠正信息（按关键词及最近用户消息）自动标星固定。
 - 两个模型工具：`memfold_recall`、`memfold_search`。
-- 三个命令：`/memfold stats`、`/memfold verify`、`/memfold history`。
+- 四个命令：`/memfold stats`、`/memfold verify`、`/memfold history`、`/memfold export`（把全部记忆页导出为 Markdown 备份，含固定标记与每页 SHA-256 校验状态）。
 
 ## 配置
 
@@ -35,6 +35,7 @@ memfold:
 - `/memfold stats`：页数、固定页数、压缩检查点数量、估算 token。
 - `/memfold history`：列出全部记忆页与固定标记。
 - `/memfold verify`：对账全部历史压缩区间的覆盖率，并重新校验每一页的 SHA-256。
+- `/memfold export`：将当前会话的全部记忆页导出到工作区 `.memfold/exports/memfold-export-<时间>.md`，每页含标签、SHA-256、校验结果与原文。
 
 ## 验证
 

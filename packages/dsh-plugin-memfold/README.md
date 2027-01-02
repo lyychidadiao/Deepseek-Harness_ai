@@ -2,6 +2,8 @@
 
 MemFold：DeepSeek Harness 的无损上下文压缩后端。
 
+> v0.2.0 新增 `/memfold export`：把当前会话的全部记忆页导出为 Markdown 备份（带固定标记与 SHA-256 校验状态）。
+
 ## 结构
 
 - `index.js`：默认导出 `MemfoldEngine`（继承 `@deepseek-ai/dsh-compaction-basic` 的 `BasicCompactionEngine`）。
@@ -9,7 +11,7 @@ MemFold：DeepSeek Harness 的无损上下文压缩后端。
 - `src/manifest-builder.js`：从会话表面区间构建记忆页表，合并旧检查点中的清单。
 - `src/core/`：纯函数实现（清单、跨度、目录、分页、哈希、校验、检索）。
 - `src/tools.js`：`memfold_recall` 与 `memfold_search` 两个 `defineTool` 工具。
-- `src/commands.js`：`/memfold verify|stats|history`。
+- `src/commands.js`：`/memfold verify|stats|history|export`。
 - `cordis.patch.yml`：覆盖五个 Web 预设声明，将压缩组里的 `compaction-basic` 换成 `dsh-plugin-memfold`。
 
 ## 安装
